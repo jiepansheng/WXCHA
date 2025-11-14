@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>物需查（设备备件）</title>
+    <style>/*进行样式初始化*/
+        *{
+            margin: 0;
+            padding: 0;
+            text-decoration: none;/*清除超链接下划线*/
+            list-style: none;/*清除超链接的点*/
+        }
+        .main{
+            width: 100%;/*整个网页的宽度*/
+            margin: auto;/*整个网页居中显示*/
+        }
+        .header,.nav,.contaiber1,.contaiber2,.ysa,/*.step3-1,.step3-2,*/.hooter{
+            float: left;/*让头，菜单，主体，底。四个盒子都要左浮动*/
+            width: 100%;/*让头，菜单，主体，底。四个盒子都要满浏览器显示*/
+            box-sizing: border-box;/*约束四个盒子的padding内边距*/
+        }
+        .header{
+            background: white;
+            padding: 0px 0px 0px 0px ;/*盒子四边内边距*/
+            text-align: center;/*文字居中*/
+        }
+        .nav{
+            background:rgb(49, 121, 222);
+            height: 50px;
+            left: 0;/*确保导航栏从左到右完全撑满*/
+            width: 100%;/*确保导航栏从左到右完全撑满*/  
+        }
+        .nav li{
+            float: left;/*通过左浮动，让列表变成横排*/
+            width: 25%;
+            height: 50px; 
+            font-size: 20pt;
+            line-height: 30px;/*让文本垂直居中*/
+            text-align: center;/*让文本水平居中*/ 
+        }   
+        .nav a{
+            color: black;/*字体*/
+            font-size: 18pt;
+            padding: 9px 20px;/*a超链接标签块的上下内边距为10，左右内边距为20*/
+            display: block;/*让a超链接标签以块的形式显示*/
+            width: auto;/*因为是三部分文字，所以是300px*/
+        }
+        .nav a:hover{
+            background:green;/*鼠标悬停导航项时的背景颜色*/
+            color: black;/*鼠标悬停导航项时的文字颜色*/
+            cursor: pointer;/*鼠标悬停导航项时,鼠标样式变成手指*/
+        }
+        .contaiber1{
+            width: 100%;
+            height: auto;
+            border-radius: 10px 10px 10px 10px;
+            padding: 10px;
+            line-height: auto;/*让文本垂直居中*/
+            text-align: center;/*让文本水平居中*/
+            display: flex;
+            gap: 40px;
+            position: relative;
+            margin-top: 30px;/*距离主体顶部100px*/
+            justify-content: center;/*主体的主节点，居中显示*/
+        }
+        .contaiber2{
+            width: 100%;
+            height: auto;
+            border-radius: 10px 10px 10px 10px;
+            padding: 10px;
+            line-height: auto;/*让文本垂直居中*/
+            text-align: center;/*让文本水平居中*/
+            display: flex;
+            gap: 40px;
+            position: relative;
+            justify-content: center;/*主体的主节点，居中显示*/
+        }
+        .step1{
+            color: black;/*字体*/
+            padding:20px 20px;
+            background-color: #3498db;
+            border-radius: 10px;/*蓝色框圆角*/
+            position: relative;
+            text-align: center;
+            min-width: 150px;
+        }
+        .step1 a{
+            color: black;/*字体*/
+            border-width: 100pt;
+            color: black;/*鼠标悬停导航项时的文字颜色*/
+            cursor: pointer;/*鼠标悬停导航项时,鼠标样式变成手指*/
+            display: block;/*让a超链接标签以块的形式显示*/
+        }
+        .step1::after {/*主蓝色方框后，有箭头*/
+            content: '';
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 10px solid green;
+        }
+        .step1:last-child::after {/*末尾方框后，无箭头*/
+            display: none;
+        }
+        .step2{
+            /*除背景外，与主节点一样*/
+            color: black;
+            Padding:20px 20px;
+            background-color:orange;
+            border-radius: 30px;/*分支节点圆角*/
+            position: relative;
+            text-align: center;
+            min-width: 150px;
+        }
+        .step2::before {/*分支方框后，有箭头*/
+            content: '';
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 10px solid green;
+        }
+        .step2::after {/*分支方框下方，有箭头朝下*/
+            content: '';
+            position: absolute;
+            left: 25%;
+            bottom: -35px;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-top: 10px solid orange;
+            border-bottom: 10px solid transparent;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+        }
+        .step3{
+            color: black;/*字体*/
+            padding:20px 20px;
+            background-color: #3498db;
+            border-radius: 10px;/*蓝色框圆角*/
+            position: relative;
+            text-align: center;
+            min-width: 150px;
+        }
+        .step3 a{
+            color: black;/*字体*/
+            border-width: 100pt;
+            color: black;/*鼠标悬停导航项时的文字颜色*/
+            cursor: pointer;/*鼠标悬停导航项时,鼠标样式变成手指*/
+            display: block;/*让a超链接标签以块的形式显示*/
+        }
+        .step3::after {
+            content: '';
+            position: absolute;
+            left: 70%;           /* 水平居中 */
+            top: -15px;          /* 位于元素上方20px处 */
+            transform: translateX(-50%); /* 精确水平居中 */
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 10px solid green; /* 创建向上的绿色三角形 */
+        }
+        .step3-1{
+          
+            background: orange;
+            border-radius: 10px;/*元素盒子圆角*/
+            opacity: 0;/*元素盒子初始透明度为0（隐藏）*/
+            transition: 0.3S;/*元素盒子延时弹出*/
+            position: fixed;/*让元素脱离文档流，相对于视窗定位*/
+            margin-top: 65px;
+            margin-left: -230px;
+        }
+        .contaiber2:hover .step3-1{/*鼠标悬停bt元素盒子时，显示nr元素盒子*/
+            opacity: 1;
+            width: 150px;
+            height: 20px;
+        }
+        .step3-2{
+            background: lawngreen;
+            border-radius: 10px;/*元素盒子圆角*/
+            opacity: 0;/*元素盒子初始透明度为0（隐藏）*/
+            transition: 0.3S;/*元素盒子延时弹出*/
+            position: fixed;/*让元素脱离文档流，相对于视窗定位*/
+            margin-top: 63px;
+            margin-left: 230px;
+        }
+        .contaiber2:hover .step3-2{/*鼠标悬停bt元素盒子时，显示nr元素盒子*/
+            opacity: 1;
+            width: 150px;
+            height: 20px;
+        }
+        .ysa{
+        width:50px;
+        height:300px;
+        margin-top: 50px;/*修改盒子位置：顶部边距*/
+        margin-left: 150px;
+        margin-right: auto;
+        }
+        .ysa1{
+            width:50px;
+            height: 300px;
+            background-color: orange;
+            box-shadow: 0px 1px 3px #e7ee70;/*加阴影*/
+            float:left;
+            font-size: 17.5pt;
+            border-radius: 10px 0 0 10px;
+            text-align: center;/*让文字水平和垂直居中*/
+            cursor: pointer;/*鼠标悬停时，变成手指*/
+        }
+        .ysa2{
+            background-color: white;
+            float:left;
+            margin-left: 5px;
+            border-radius:0 10px 10px 0;/*边框圆角*/
+            box-shadow: 0px 1px 3px #78b6e6;/*加阴影*/
+            border:2px solid #3498db; /*边框。第一个是边框粗细，第二个是边框样式（实线、虚线），第三个是边框颜色*/
+            opacity: 0;/*元素盒子初始透明度为0（隐藏）*/
+            transition: 0.3S;/*元素盒子延时弹出*/
+            position: fixed;/*让元素脱离文档流，相对于视窗定位*/
+            margin-left: 53px;
+        }
+        .ysa:hover .ysa2{/*鼠标悬停ysa1元素盒子时，显示ysa2元素盒子*/
+            opacity: 1;
+            width:1300px;
+            height: 295px;
+        }
+        .hooter{/*网页底部设置*/
+            vertical-align: bottom; /* 底部对齐 */
+            font-size: 6.6pt;
+            padding: 5px;
+            background: #c0bebe;
+            text-align: left;
+            position: fixed;/*网页底部盒子，位于网页最底部-让元素脱离文档流，相对于视窗定位*/
+            bottom: 0;/*网页底部盒子，位于网页最底部-贴住视窗最底部*/
+        }
+        .qp{
+            float: right;
+            margin: 0px 15px 0px 0px;/*块的外边距:上 右 下 左*/
+            padding: 2px 20px;
+            border-radius: 10px 10px 10px 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="main">
+        <div class="header">
+            <h1>设备备件</h1>
+            <p>SPARE PARTS</p>
+        </div>
+        <div class="nav">
+                <li><a href="主页.html">主页</a></li>
+                <li><a href="设备备件.html">设备备件</a></li>
+                <li><a href="工装.html">工装</a></li>
+                <li><a href="工具及机物料.html">工具及机物料</a></li>
+        </div>
+        <div class="contaiber1">
+            <div class="step1"><a href="https://docs.qq.com/sheet/DQ3hqS0VYektzcFBw?tab=mlgq9y" target="_blank" rel="noopener">汇总物料需求</a></div>
+            <div class="step2">物料号（判断）</div>
+            <div class="step2">价格合同（判断）</div>
+            <div class="step1"><a href="*" target="_blank" rel="noopener">提报采购需求</a></div>
+        </div>
+        <div class="contaiber2">
+            <!--流程图第二行-->
+            <div class="step3"><a href="设备备件.html">新增物料号申请</a></div>
+            <div class="step3-1">提示：点击跳转</div>
+            <div class="step3"><a href="https://docs.qq.com/sheet/DQ0Nyd2ZmWVBDaGZY?tab=i2bpnj" target="_blank" rel="noopener">招标需求申请</a></div>
+            <div class="step3-2">提示：点击跳转</div>
+        </div>
+        <div class="ysa">
+            <div class="ysa1">
+                <br>注</br>
+                <br>意</br>
+                <br>事</br>
+                <br>项</br>
+            </div>
+            <div class="ysa2"></div>
+        </div>
+    </div>
+        <div class="hooter">
+                <button  class="qp" id="fullscreenButton">进入全屏</button>
+            <script>
+                document.getElementById('fullscreenButton').addEventListener('click', () => {
+                const elem = document.documentElement;
+
+                if (!document.fullscreenElement) {
+                    // 进入全屏模式
+                    elem.requestFullscreen().catch(err => {
+                        console.error(`Error attempting to enable full-screen mode:  $ {err.message} ( $ {err.name})`);
+                    });
+                    document.getElementById('fullscreenButton').textContent = '退出全屏';
+                }
+
+                else {
+                    // 退出全屏模式
+                    document.exitFullscreen().catch(err => {
+                        console.error(`Error attempting to exit full-screen mode:  $ {err.message} ( $ {err.name})`);
+                    });
+                    document.getElementById('fullscreenButton').textContent = '进入全屏';
+                }
+                });
+
+                // 监听全屏变化事件
+                document.addEventListener('fullscreenchange', () => {
+                if (!document.fullscreenElement) {
+                    document.getElementById('fullscreenButton').textContent = '进入全屏';
+                }
+                });
+            </script>
+                <h1>※供传动轴加工部使用※</h1>
+        </div>
+    </div>
+</body>
+</html>
